@@ -14,7 +14,7 @@ describe('TarefaItem', () => {
   test('sem prioridade, mostra "Baixa" por padrão', () => {
     render(<TarefaItem texto="Estudar Vitest" />);
 
-    expect(screen.getByText('Alta')).toBeInTheDocument();
+    expect(screen.getByText('Baixa')).toBeInTheDocument();
   });
 
   test('no modo lista, não mostra as setas', () => {
