@@ -88,7 +88,9 @@ describe('Kanban', () => {
 
     await screen.findByText('Modelar o banco');
 
-    const botoesExcluir = screen.getAllByRole('button', { name: /×|x/i });
+    const botoesExcluir = screen.getAllByRole('button', {
+      name: 'Excluir tarefa',
+    });
     await user.click(botoesExcluir[0]);
 
     expect(api.delete).toHaveBeenCalledWith('/tarefas/1');
@@ -103,7 +105,9 @@ describe('Kanban', () => {
 
     await screen.findByText('Modelar o banco');
 
-    const botoesAvancar = screen.getAllByRole('button', { name: '→' });
+    const botoesAvancar = screen.getAllByRole('button', {
+      name: 'Mover para próxima coluna',
+    });
     await user.click(botoesAvancar[0]);
 
     expect(api.put).toHaveBeenCalledWith('/tarefas/1', {
